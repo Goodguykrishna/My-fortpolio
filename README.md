@@ -36,3 +36,18 @@ Missing images show a placeholder printing the exact path they want. Drop the fi
 You can also skip GitHub: run `npm run build`, then use Pages → Upload assets and drop in the `out/` folder.
 
 `tools/media.sh` rebuilds `public/media/` (photos, clips, renders) from the original files.
+
+## Visual QA recordings
+
+`tools/record.js` plays the whole site like a visitor (preloader, stepping through every project, a fast
+flick, opening a project, reading it top to bottom, the next-project jump, About, Lab, back home, Contact)
+and records a video. It also logs layout shifts, frames slower than 50 ms, sideways overflow, clipped text
+and console errors, each stamped with the step it happened in.
+
+It runs through the Playwright MCP: navigate to `about:blank#desktop` (or `#tablet`, `#phone`, which use
+real touch swipes), then run the file. Videos land in `.playwright-mcp/rec/<size>/`. Turn one into
+timestamped contact sheets with:
+
+```bash
+tools/sheets.sh .playwright-mcp/rec/desktop/<video>.webm .playwright-mcp/rec/desktop/sheets 3 320
+```

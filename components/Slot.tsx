@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { Media } from '@/lib/projects';
+import { Arrow, Roll } from './Motion';
 
 type Props = { m: Media; alt?: string; fill?: boolean; inCase?: boolean; active?: boolean };
 
@@ -36,7 +37,9 @@ export default function Slot({ m, alt = '', fill = false, inCase = false, active
 
   return (
     <figure className={cls} style={style}>
-      <span className="ph">{m.type === 'live' ? 'Live · WebGL' : m.src.replace(/^\//, '')}</span>
+      {/* a still stands in for a live piece until it has started */}
+      {m.type === 'live' && m.poster ? <img className="poster" src={m.poster} alt="" draggable={false} />
+        : <span className="ph">{m.type === 'live' ? 'Live · WebGL' : m.src.replace(/^\//, '')}</span>}
       {m.type === 'img' && <img ref={img} src={m.src} alt={alt} onError={() => setEmpty(true)} draggable={false} />}
       {m.type === 'video' && (
         <video
@@ -51,7 +54,7 @@ export default function Slot({ m, alt = '', fill = false, inCase = false, active
         />
       )}
       {m.type === 'live' && liveOn && <iframe src={m.src} title={alt} tabIndex={inCase ? 0 : -1} allow="fullscreen" />}
-      {m.type === 'live' && inCase && <a className="full" href={m.src} target="_blank" rel="noopener">Full screen ↗</a>}
+      {m.type === 'live' && inCase && <a className="full roll-host" href={m.src} target="_blank" rel="noopener"><Roll text="Full screen" /><Arrow /></a>}
     </figure>
   );
 }

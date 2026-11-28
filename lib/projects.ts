@@ -4,7 +4,7 @@
 export type Media =
   | { type: 'img'; src: string; ar?: string }
   | { type: 'video'; src: string; ar?: string; sound?: boolean }
-  | { type: 'live'; src: string; ar?: string };
+  | { type: 'live'; src: string; ar?: string; poster?: string };
 
 export type Study = { challenge: string; approach: string[]; built: string[]; outcome: string };
 
@@ -21,17 +21,19 @@ export type Project = {
   fg: string;
   live?: string;
   lab?: boolean; // shown on the Lab page instead of the home column
+  draft?: boolean; // no images yet: kept out of the site until they exist
   study: Study;
   cover: Media;
   media: Media[];
 };
 
-const imgs = (dir: string, ar = '16/10') =>
-  [1, 2, 3, 4].map(n => ({ type: 'img' as const, src: `/images/${dir}/0${n}.jpg`, ar }));
+// one aspect ratio per file, so phone screenshots and wide crops aren't squashed into 16:10
+const imgs = (dir: string, ars = ['16/10', '16/10', '16/10', '16/10']) =>
+  ars.map((ar, k) => ({ type: 'img' as const, src: `/images/${dir}/0${k + 1}.jpg`, ar }));
 const still = (n: number) => `/media/stills/${String(n).padStart(2, '0')}.jpg`;
 const live = (name: string) => `/work/${name}.html?bare`;
 
-export const PROJECTS: Project[] = [
+const ALL: Project[] = [
   {
     slug: 'vara', title: 'VÄRA', cat: 'Web', year: 2026, ar: '16/10',
     line: 'Storefront for a garment house with no seasons.',
@@ -71,7 +73,7 @@ export const PROJECTS: Project[] = [
     media: imgs('ananta'),
   },
   {
-    slug: 'musee-centennial', title: 'Musée Centennial', cat: 'Web', year: 2026, ar: '16/10',
+    slug: 'musee-centennial', title: 'Musée Centennial', cat: 'Web', year: 2026, ar: '16/10', draft: true,
     line: 'A century of graphic design, rebuilt in the browser.',
     role: 'Creative direction, design, development', tags: 'Culture, Design history', bg: '#e5402b', fg: '#111111',
     live: 'https://musee.nulllab.in',
@@ -89,7 +91,7 @@ export const PROJECTS: Project[] = [
     media: imgs('musee'),
   },
   {
-    slug: 'showreel', title: 'Showreel', cat: 'Motion', year: 2026, ar: '16/9',
+    slug: 'showreel', title: 'Showreel', cat: 'Motion', year: 2026, ar: '16/9', draft: true,
     line: 'The next edit lands here.',
     role: 'Edit, colour, sound', tags: 'Film, Edit', bg: '#111111', fg: '#f1f1ee',
     study: {
@@ -119,7 +121,7 @@ export const PROJECTS: Project[] = [
     media: [6, 7, 8, 9, 10, 11].map(n => ({ type: 'img' as const, src: still(n), ar: '2/3' })),
   },
   {
-    slug: 'shelfmark', title: 'Shelfmark', cat: 'Web', year: 2026, ar: '16/10',
+    slug: 'shelfmark', title: 'Shelfmark', cat: 'Web', year: 2026, ar: '16/10', draft: true,
     line: 'B2B sourcing platform that vouches for the factory.',
     role: 'Design, full-stack development', tags: 'Manufacturing, B2B', bg: '#c8a674', fg: '#1d1913',
     study: {
@@ -219,32 +221,32 @@ export const PROJECTS: Project[] = [
     line: 'A bowl that breaks and mends in gold, in real time.',
     role: 'Concept, shaders, three.js', tags: 'Craft, Experiment', bg: '#16130f', fg: '#d7b46a',
     study: { challenge: 'Kintsugi repairs broken pottery with lacquer and gold and never hides the fracture.', approach: ['Simulate the break and the gold repair live in the browser.'], built: ['Custom GLSL on three.js', 'Drag to turn, tap to strike'], outcome: 'First in a series of four WebGL pieces.' },
-    cover: { type: 'live', src: live('kintsugi') },
-    media: [{ type: 'live', src: live('kintsugi'), ar: '16/10' }],
+    cover: { type: 'live', src: live('kintsugi'), poster: '/media/lab/kintsugi.jpg' },
+    media: [{ type: 'live', src: live('kintsugi'), ar: '16/10', poster: '/media/lab/kintsugi.jpg' }],
   },
   {
     slug: 'brilliant-cut', title: 'Brilliant Cut', cat: 'WebGL', year: 2026, ar: '16/10', lab: true,
     line: 'A round brilliant you can turn in your hand.',
     role: 'Concept, shaders, three.js', tags: 'Jewellery, Experiment', bg: '#0e1220', fg: '#dce5f4',
     study: { challenge: 'The stone has no colour of its own; it separates what is already in the light.', approach: ['Write the refraction and dispersion as shaders.'], built: ['Refraction and dispersion in GLSL', 'Six-prong solitaire setting'], outcome: 'Second in the series.' },
-    cover: { type: 'live', src: live('brilliant-cut') },
-    media: [{ type: 'live', src: live('brilliant-cut'), ar: '16/10' }],
+    cover: { type: 'live', src: live('brilliant-cut'), poster: '/media/lab/brilliant-cut.jpg' },
+    media: [{ type: 'live', src: live('brilliant-cut'), ar: '16/10', poster: '/media/lab/brilliant-cut.jpg' }],
   },
   {
     slug: 'slime-mould', title: 'Slime Mould', cat: 'WebGL', year: 2026, ar: '16/10', lab: true,
     line: 'One cell, no neurons, solving a maze.',
     role: 'Concept, simulation, three.js', tags: 'Science, Experiment', bg: '#e6d24a', fg: '#19190f',
     study: { challenge: 'Physarum finds the shortest path to food without a brain.', approach: ['Thousands of agents leave trails and follow one another until a network appears.'], built: ['Agent simulation on the GPU', 'Trails, diffusion, decay'], outcome: 'Third in the series.' },
-    cover: { type: 'live', src: live('slime-mould') },
-    media: [{ type: 'live', src: live('slime-mould'), ar: '16/10' }],
+    cover: { type: 'live', src: live('slime-mould'), poster: '/media/lab/slime-mould.jpg' },
+    media: [{ type: 'live', src: live('slime-mould'), ar: '16/10', poster: '/media/lab/slime-mould.jpg' }],
   },
   {
     slug: 'containment', title: 'Containment', cat: 'WebGL', year: 2026, ar: '16/10', lab: true,
     line: 'Something in the glass that will not be held.',
     role: 'Concept, shaders, three.js', tags: 'Experiment, Interaction', bg: '#0c1317', fg: '#bdd2da',
     study: { challenge: 'A shape pressed against its container.', approach: ['Press on it and it presses back.'], built: ['Pointer-driven interaction', 'Custom glass shader'], outcome: 'Fourth in the series.' },
-    cover: { type: 'live', src: live('containment') },
-    media: [{ type: 'live', src: live('containment'), ar: '16/10' }],
+    cover: { type: 'live', src: live('containment'), poster: '/media/lab/containment.jpg' },
+    media: [{ type: 'live', src: live('containment'), ar: '16/10', poster: '/media/lab/containment.jpg' }],
   },
   {
     slug: 'paper-puja', title: 'Paper Puja', cat: 'Motion', year: 2026, ar: '9/16', lab: true,
@@ -256,6 +258,7 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+export const PROJECTS = ALL.filter(p => !p.draft);
 export const WORK = PROJECTS.filter(p => !p.lab);
 export const LAB = PROJECTS.filter(p => p.lab);
 export const CATS = ['All', ...Array.from(new Set(PROJECTS.map(p => p.cat)))] as const;
@@ -266,3 +269,19 @@ export const pad = (n: number) => String(n).padStart(2, '0');
 // real images only, for the preloader flicker
 export const FLICKER = ['09', '01', '03', '06', '10', '04'].map(n => `/media/stills/${n}.jpg`)
   .concat(['dragon-hero', 'stack', 'bloom', 'ear', 'dragon-maw', 'pendant', 'studs'].map(n => `/media/clips/${n}.jpg`), '/media/rota/sheet.png');
+
+// the colours a route turns the page, so a link can start the cross-fade before the page loads
+export const LOOK_ABOUT = { bg: '#0d0d0d', fg: '#f1f1ee' };
+export const LOOK_LAB = { bg: '#ececea', fg: '#0d0d0d' };
+export function lookFor(href: string): { bg: string; fg: string } | undefined {
+  if (href.startsWith('/about')) return LOOK_ABOUT;
+  if (href.startsWith('/lab')) return LOOK_LAB;
+  const m = href.match(/^\/work\/([^/]+)/);
+  if (m) { const p = PROJECTS.find(x => x.slug === m[1]); return p && { bg: p.bg, fg: p.fg }; }
+  if (href === '/') {
+    let i = 0;
+    try { i = Number(sessionStorage.getItem('focus') ?? 0) || 0; } catch {}
+    const p = WORK[i] ?? WORK[0];
+    return { bg: p.bg, fg: p.fg };
+  }
+}

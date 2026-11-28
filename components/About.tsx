@@ -2,6 +2,8 @@
 
 import { useEffect } from 'react';
 import { setLook } from './Providers';
+import { CopyEmail } from './Motion';
+import { LOOK_ABOUT } from '@/lib/projects';
 
 const SERVICES: [string, string][] = [
   ['Editing', 'Premiere Pro, DaVinci Resolve, After Effects'],
@@ -13,7 +15,7 @@ const SERVICES: [string, string][] = [
 ];
 
 export default function About() {
-  useEffect(() => { setLook('#0d0d0d', '#f1f1ee'); }, []);
+  useEffect(() => { setLook(LOOK_ABOUT.bg, LOOK_ABOUT.fg); }, []);
 
   return (
     <article className="about">
@@ -28,7 +30,7 @@ export default function About() {
       </dl>
       <p className="about-contact">
         <span>Contact</span>
-        <a href="mailto:krishnasingh8250172@gmail.com">krishnasingh8250172@gmail.com</a>
+        <CopyEmail />
         <span>Surat, India</span>
       </p>
     </article>
